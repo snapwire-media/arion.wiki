@@ -1,6 +1,6 @@
 **Example command**
 
-This generates a single thumbnail with a 230 px width (if the thumbnail height is over 2000 px the height is constrained to 2000 px).  Output sharpening is applied with a radius of 0.5 and a strength of 120 and the final image is saved as a jpeg with 85% quality.  
+
 ```json
 {
   "input_url": "file://input.jpg",
@@ -23,6 +23,7 @@ This generates a single thumbnail with a 230 px width (if the thumbnail height i
   ]
 }
 ```
+The example above generates a single thumbnail with a 230 px width (if the thumbnail height is over 2000 px the height is constrained to 2000 px).  Output sharpening is applied with a radius of 0.5 and a strength of 120 and the final image is saved as a jpeg with 85% quality without any original metadata.    
 
 ### Top level parameters
 
@@ -45,5 +46,10 @@ Parameters for the **resize** operation.
 
 | Type    | Name             | Description                |
 | ------- | ---------------- | -------------------------- |
-| string  | type             | The type of resize <br>- **"width"** the thumbnail will be constrained by the width parameter<br>- **"height"** the thumbnail will be constrained by the height parameter<br>- **"square"** the thumbnail will cropped into a square<br>   |
-| string  | width            | When type is **"width"** or **"square"** this will be the target width.  When type is **"height"** this will determine the maximum width of the image |
+| string  | type             | The type of resize <br>- **width** the thumbnail will be constrained by the width parameter<br>- **height** the thumbnail will be constrained by the height parameter<br>- **square** the thumbnail will be a square crop from the center of the image<br>   |
+| integer | width            | When type is **width** or **square** this will be the target width.  When type is **height** this will determine the maximum width of the image |
+| integer | height           | When type is **height** this will be the target height.  When type is **width** this will determine the maximum height of the image. When type is **square** this parameter is ignored |
+| boolean | preserve_meta    | When set to **true** all EXIF data of the original image is saved and when **false** no EXIF data is saved |
+| integer | sharpen_amount    | The amount of sharpening to apply to the thumbnail (must also include radius parameter) |
+| float   | sharpen_radius    | The radius of the gaussian filter used to unsharpen the image. If excluded or 0.0 no sharpening is applied (must also include the amount parameter) |
+| integer | quality    | The output JPEG quality of the image |
