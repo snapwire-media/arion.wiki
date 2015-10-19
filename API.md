@@ -1,4 +1,5 @@
-##General structure
+##General operation
+<img align="center" src="https://github.com/snapwire-media/arion/wiki/images/arion-diagram.png">
 
 **Input**
 ```
@@ -118,12 +119,6 @@ Parameters for the **resize** operation.
 | integer | quality    | The output JPEG quality of the image |
 
 ## Output parameters
-
-  "result" : true,
-  "time" : 0.18,
-  "height" : 864,
-  "width" : 1296,
-  "md5" : "636ee0572d42df5e3764372cb08d6ade",
 
 | Type    | Name             | Description                |
 | ------- | ---------------- | -------------------------- |
