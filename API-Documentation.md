@@ -60,7 +60,7 @@ This example generates a single thumbnail with a 230 px width (if the thumbnail 
         "sharpen_radius": 0.5,
         "quality": 85,
         "watermark":false,
-        "output_url": "file://ouput.jpg"
+        "output_url": "file://output.jpg"
       }
     }
   ]
@@ -115,8 +115,9 @@ Parameters for the **resize** operation.
 | integer | height           | When type is **height** this will be the target height.  When type is **width** this will determine the maximum height of the image. When type is **square** this parameter is ignored |
 | boolean | preserve_meta    | When set to **true** all EXIF data of the original image is saved and when **false** no EXIF data is saved |
 | integer | sharpen_amount    | The amount of sharpening to apply to the thumbnail (must also include radius parameter) |
-| float   | sharpen_radius    | The radius of the gaussian filter used to unsharpen the image. If excluded or 0.0 no sharpening is applied (must also include the amount parameter) |
+| float   | sharpen_radius    | The radius of the gaussian filter used to unsharpen the image. If excluded or set to 0.0 no sharpening is applied (must also include the amount parameter) |
 | integer | quality    | The output JPEG quality of the image |
+| boolean | pre_filter | When set to **true** gaussian blurring is applied on the input image to help reduce aliasing during the resize operation. This is slow, but produces good results on images with high-frequency data. Disabled by default.  |
 
 ## Output parameters
 
