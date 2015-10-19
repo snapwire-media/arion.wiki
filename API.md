@@ -1,6 +1,48 @@
-**Example command**
+##General structure
 
+**Input**
+```
+{
+  "input_url": <input file>,
+  ...
+  "operations": [
+    {
+      "type": <operation1 type>,
+      "params": { ... }
+    },
+    {
+      "type": <operation2 type>,
+      "params": { ... }
+    }
+  ]
+}
+```
 
+**Response**
+```
+{
+  "result" : <result>,
+  ...
+  "info": [
+    {
+      "type": <operation1 type>,
+      "result": <operation1 result>,
+      ...
+    },
+    {
+      "type": <operation2 type>,
+      "result": <operation2 result>,
+      ...
+    }
+  ]
+}
+```
+
+##Example command
+
+This example generates a single thumbnail with a 230 px width (if the thumbnail height is expected to be above 2000 px the thumbnail is proportionally scaled with a 2000 px height).  Output sharpening is applied with a radius of 0.5 and a strength of 120 and the final image is saved as a jpeg with 85% quality without any original metadata.  
+
+**Input**
 ```json
 {
   "input_url": "file://input.jpg",
@@ -23,9 +65,30 @@
   ]
 }
 ```
-The example above generates a single thumbnail with a 230 px width (if the thumbnail height is over 2000 px the height is constrained to 2000 px).  Output sharpening is applied with a radius of 0.5 and a strength of 120 and the final image is saved as a jpeg with 85% quality without any original metadata.    
 
-### Top level parameters
+**Response**
+
+```json
+{
+  "result" : true,
+  "time" : 0.18,
+  "height" : 864,
+  "width" : 1296,
+  "md5" : "636ee0572d42df5e3764372cb08d6ade",
+  "info" : [
+    {
+      "type" : "resize",
+      "result" : true,
+      "output_url" : "file://output.jpg",
+      "output_height" : 153,
+      "output_width" : 230,
+      "time" : 0.02
+    }
+  ]
+}
+```
+
+## Input parameters
 
 | Type    | Name             | Description                |
 | ------- | ---------------- | -------------------------- |
@@ -38,9 +101,9 @@ The example above generates a single thumbnail with a 230 px width (if the thumb
 | Type    | Name             | Description                |
 | ------- | ---------------- | -------------------------- |
 | string  | type             | Operation type. Currently only **resize** |
-| string  | params           | Operation parameters |
+| object  | params           | Operation parameters |
 
-### Operation Parameters
+### Operation parameters
 
 Parameters for the **resize** operation.
 
@@ -53,3 +116,19 @@ Parameters for the **resize** operation.
 | integer | sharpen_amount    | The amount of sharpening to apply to the thumbnail (must also include radius parameter) |
 | float   | sharpen_radius    | The radius of the gaussian filter used to unsharpen the image. If excluded or 0.0 no sharpening is applied (must also include the amount parameter) |
 | integer | quality    | The output JPEG quality of the image |
+
+## Output parameters
+
+  "result" : true,
+  "time" : 0.18,
+  "height" : 864,
+  "width" : 1296,
+  "md5" : "636ee0572d42df5e3764372cb08d6ade",
+
+| Type    | Name             | Description                |
+| ------- | ---------------- | -------------------------- |
+| boolean | result           | Operation result. **true** if all operations were successful, **false** otherwise |
+| float   | time             | Total execution time in seconds |
+| integer | height           | The height of the input image |
+| integer | width            | The width of the input image |
+| string  | md5              | The md5 hash of the pixel data (not to be confused with the md5 of the actual file) |
