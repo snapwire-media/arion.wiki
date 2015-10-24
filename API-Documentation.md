@@ -115,9 +115,11 @@ Parameters for the **resize** operation.
 | integer | height           | When type is **height** this will be the target height.  When type is **width** this will determine the maximum height of the image. When type is **square** this parameter is ignored |
 | integer | quality    | The output JPEG quality of the image |
 | string | output_url  | The location to write the resize image. Currently only supports local files which must be preceded by **file://** prefix |
-| boolean | preserve_meta    | When set to **true** all EXIF data of the original image is saved and when **false** no EXIF data is saved |
-| integer | sharpen_amount    | The amount of sharpening to apply to the thumbnail (must also include radius parameter) |
-| float   | sharpen_radius    | The radius of the gaussian filter used to unsharpen the image. If excluded or set to 0.0 no sharpening is applied (must also include the amount parameter) |
+| boolean | preserve_meta | When set to **true** all metadata (EXIF/IPTC/XMP) of the original image is saved and when **false** no EXIF data is saved |
+| string | watermark_url | The location of the watermark file. The file must be a png with an alpha layer. Currently only supports local files which must be preceded by **file://** prefix |
+| float | watermark_amount | The amount to blend the watermark (0.0 - 1.0) |
+| integer | sharpen_amount | The amount of sharpening to apply to the thumbnail (must also include radius parameter) |
+| float   | sharpen_radius | The radius of the gaussian filter used to unsharpen the image. If excluded or set to 0.0 no sharpening is applied (must also include the amount parameter) |
 | boolean | pre_filter | When set to **true** gaussian blurring is applied on the input image to help reduce aliasing during the resize operation. This is slow, but produces good results on images with high-frequency data. Disabled by default.  |
 
 ## Output parameters
