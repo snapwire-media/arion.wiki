@@ -101,16 +101,15 @@ This example generates a single thumbnail with a 230 px width (if the thumbnail 
 
 | Type    | Name             | Description                |
 | ------- | ---------------- | -------------------------- |
-| string  | type             | Operation type. Currently only **resize** |
+| string  | type             | Operation type. <br> **resize** - create thumbnail(s) <br> **readmeta** - read header metadata |
 | object  | params           | Operation parameters |
 
 ### Operation parameters
-
-Parameters for the **resize** operation.
+#### _resize_ operation
 
 | Type    | Name             | Description                |
 | ------- | ---------------- | -------------------------- |
-| string  | type             | The type of resize <br>- **width** the thumbnail will be constrained by the width parameter<br>- **height** the thumbnail will be constrained by the height parameter<br>- **square** the thumbnail will be a square crop from the center of the image<br>   |
+| string  | type             | The type of resize <br>**width** - the thumbnail will be constrained by the width parameter<br>**height** - the thumbnail will be constrained by the height parameter<br>**square** - the thumbnail will be a square crop from the center of the image<br>   |
 | integer | width            | When type is **width** or **square** this will be the target width.  When type is **height** this will determine the maximum width of the image |
 | integer | height           | When type is **height** this will be the target height.  When type is **width** this will determine the maximum height of the image. When type is **square** this parameter is ignored |
 | integer | quality    | The output JPEG quality of the image |
@@ -121,6 +120,11 @@ Parameters for the **resize** operation.
 | integer | sharpen_amount | The amount of sharpening to apply to the thumbnail (must also include radius parameter) |
 | float   | sharpen_radius | The radius of the gaussian filter used to unsharpen the image. If excluded or set to 0.0 no sharpening is applied (must also include the amount parameter) |
 | boolean | pre_filter | When set to **true** gaussian blurring is applied on the input image to help reduce aliasing during the resize operation. This is slow, but produces good results on images with high-frequency data. Disabled by default.  |
+
+#### _readmeta_ operation
+| Type    | Name             | Description                                  |
+| ------- | ---------------- | -------------------------------------------- |
+| boolean | info             | Parse dataset related to info in output. This will include the following:<br>- caption<br>- keywords<br>- copyright<br>- city<br>- province/state<br>- country name<br>- country code|
 
 ## Output parameters
 
