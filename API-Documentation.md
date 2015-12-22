@@ -122,9 +122,11 @@ This example generates a single thumbnail with a 230 px width (if the thumbnail 
 | boolean | pre_filter | When set to **true** gaussian blurring is applied on the input image to help reduce aliasing during the resize operation. This is slow, but produces good results on images with high-frequency data. Disabled by default.  |
 
 #### _readmeta_ operation
+The _readmeta_ operation reads EXIF/IPTC/XMP headers and returns key fields  
+
 | Type    | Name             | Description                                  |
 | ------- | ---------------- | -------------------------------------------- |
-| boolean | info             | Parse dataset related to info in output. This will include the following:<br>- caption<br>- keywords<br>- copyright<br>- city<br>- province/state<br>- country name<br>- country code|
+| boolean | info             | If set to **true** read the following from metadata:<br>- caption<br>- keywords<br>- copyright<br>- city<br>- province/state<br>- country name<br>- country code |
 
 ## Output parameters
 
