@@ -94,7 +94,7 @@ This example generates a single thumbnail with a 230 px width (if the thumbnail 
 | Type    | Name             | Description                |
 | ------- | ---------------- | -------------------------- |
 | string  | input_url        | The location of the input file. Currently only supports local files which must be preceded by **file://** prefix |
-| boolean | correct_rotation | Reads jpeg EXIF meta data to determine the proper orientation for the image. If **true** image rotation is corrected before producing thumbnail(s) otherwise no rotation is performed. It is recommended to set this to **true**  |
+| boolean | correct_rotation | Reads jpeg EXIF meta data to determine the proper orientation for the image. If **true** image rotation is corrected before producing thumbnail(s). Otherwise no rotation is performed. It is recommended to set this to **true**  |
 | list    | operations       | A list of operations to be performed on the image |
 
 ### Operations
@@ -137,3 +137,4 @@ The _readmeta_ operation reads EXIF/IPTC/XMP headers and returns key fields
 | integer | height           | The height of the input image |
 | integer | width            | The width of the input image |
 | string  | md5              | The md5 hash of the pixel data (not to be confused with the md5 of the actual file) |
+| list    | info             | The return information for each operation. The order corresponds to the order each input operation was provided.  |
