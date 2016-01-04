@@ -1,58 +1,37 @@
-## Shell
+## Python
+```python
+import json
+from subprocess import Popen, PIPE
 
-```bash
-# Create a text file with the JSON command
->$ vim input.json
->$ cat input.json
-{
-    "input_url": "file://input.jpg",
-    "correct_rotation":true,
-    "operations": [
-        {
-            "type": "resize",
-            "params": {
-                "type": "width",
-                "width": 100,
-                "height": 1000,
-                "quality": 85,
-                "output_url": "file://output.jpg"
-            }
-        }
-    ]
-}
->$ arion --input "`cat input.json`"
-```
-
-## Ruby
-```ruby
-operations = [
+operations = {
+  'type': 'resize',
+  'params':
   {
-    type: 'resize',
-    params:
-    {
-      width:           100,
-      height:          1000,
-      type:            'width',
-      quality:         85,
-      output_url:      'file://output.jpg'
-    }
+    'width':      100,
+    'height':     1000,
+    'type':       'width',
+    'quality':    85,
+    'output_url': 'file://output.jpg'
   }
-]
+}
 
-input = {input_url:        'file://input.jpg',
-         correct_rotation: true,
-         operations:       operations}
-    
-cmd = "arion --input='" + input.to_json() +"'"
+input_dict = {'input_url':        'file://input.jpg',
+              'correct_rotation': True,
+              'operations':       operations}
 
-result_json = `#{cmd}`
+input_string = json.dumps(input_dict, separators=(',',':'))
 
-result = JSON.parse(result_json)
-    
-if (result['result'] != true)
-  raise 'Failed to resize image'
-end
+p = Popen(["arion", "--input", input_string], stdout=PIPE)
+
+cmd_output = p.communicate()
+
+result = json.loads(cmd_output[0])
+
+if result['result'] != True:
+  print 'Failed to resize image'
+
 ```
+
 
 ## Php
 ```php
@@ -84,4 +63,58 @@ if ($response['result'] !== true)
   throw new Exception('Failed to resize image');
 }
 
+```
+## Ruby
+```ruby
+operations = [
+  {
+    type: 'resize',
+    params:
+    {
+      width:           100,
+      height:          1000,
+      type:            'width',
+      quality:         85,
+      output_url:      'file://output.jpg'
+    }
+  }
+]
+
+input = {input_url:        'file://input.jpg',
+         correct_rotation: true,
+         operations:       operations}
+    
+cmd = "arion --input '" + input.to_json() +"'"
+
+result_json = `#{cmd}`
+
+result = JSON.parse(result_json)
+    
+if (result['result'] != true)
+  raise 'Failed to resize image'
+end
+```
+
+## Shell
+```bash
+# Create a text file with the JSON command
+>$ vim input.json
+>$ cat input.json
+{
+    "input_url": "file://input.jpg",
+    "correct_rotation":true,
+    "operations": [
+        {
+            "type": "resize",
+            "params": {
+                "type": "width",
+                "width": 100,
+                "height": 1000,
+                "quality": 85,
+                "output_url": "file://output.jpg"
+            }
+        }
+    ]
+}
+>$ arion --input "`cat input.json`"
 ```
