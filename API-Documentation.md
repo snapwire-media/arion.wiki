@@ -26,13 +26,13 @@
   ...
   "info": [
     {
+      "result": true/false,
       "type": <operation1 type>,
-      "result": <operation1 result>,
       ...
     },
     {
+      "result": true/false,
       "type": <operation2 type>,
-      "result": <operation2 result>,
       ...
     }
   ]
@@ -41,7 +41,9 @@
 
 ##Example command
 
-This example generates a single thumbnail with a 230 px width (if the thumbnail height is expected to be above 2000 px the thumbnail is proportionally scaled with a 2000 px height).  Output sharpening is applied with a radius of 0.5 and a strength of 120 and the final image is saved as a jpeg with 85% quality without any original metadata.  
+This example generates a single thumbnail with a 230px width. Output sharpening is applied with a radius of 0.5 and a strength of 120%. The final image is saved as a jpeg with 85% quality without any original metadata. 
+
+NOTE: In this example the height parameter is provided as the absolute maximum height (e.g. if the thumbnail height more than 2000px the thumbnail width is proportionally scaled to a 2000px height).
 
 **Input**
 ```json
@@ -90,14 +92,27 @@ This example generates a single thumbnail with a 230 px width (if the thumbnail 
 ```
 
 ## Input parameters
+The input_url is a required field and there needs to be at least one operation specified. All other fields are optional.  
 
 | Type    | Name             | Description                |
 | ------- | ---------------- | -------------------------- |
-| string  | input_url        | The location of the input file. Currently only supports local files which must be preceded by **file://** prefix |
+| string  | input_url        | The location of the input file. Currently only supports local files which must be preceded by **file://** prefix (REQUIRED field) |
 | boolean | correct_rotation | Reads jpeg EXIF meta data to determine the proper orientation for the image. If **true** image rotation is corrected before producing thumbnail(s). Otherwise no rotation is performed. It is recommended to set this to **true**  |
+| object  | write_meta       | An object of fields to write into image metadata |
 | list    | operations       | A list of operations to be performed on the image |
 
-### Operations
+### Write_meta object
+
+| Type    | Name             | Description                |
+| ------- | ---------------- | -------------------------- |
+| string  | caption          | Provide caption information to save |
+| list    | keywords         | Provide a list of keywords to save |
+| string  | copyright        | Provide a copyright to save |
+| string  | province/state   | Provide a province/state to save |
+| string  | city             | Provide a city to save |
+| string  | country name     | Provide a country name to save |
+
+### Operations list
 
 | Type    | Name             | Description                |
 | ------- | ---------------- | -------------------------- |
@@ -121,8 +136,8 @@ This example generates a single thumbnail with a 230 px width (if the thumbnail 
 | float   | sharpen_radius | The radius of the gaussian filter used to unsharpen the image. If excluded or set to 0.0 no sharpening is applied (must also include the amount parameter) |
 | boolean | pre_filter | When set to **true** gaussian blurring is applied on the input image to help reduce aliasing during the resize operation. This is slow, but produces good results on images with high-frequency data. Disabled by default.  |
 
-#### _readmeta_ operation
-The _readmeta_ operation reads EXIF/IPTC/XMP headers and returns key fields  
+#### _read_meta_ operation
+The _read_meta_ operation reads EXIF/IPTC/XMP headers and returns key fields  
 
 | Type    | Name             | Description                                  |
 | ------- | ---------------- | -------------------------------------------- |
