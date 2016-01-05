@@ -108,9 +108,9 @@ The input_url is a required field and there needs to be at least one operation s
 | string  | caption          | Provide caption information to save |
 | list    | keywords         | Provide a list of keywords to save |
 | string  | copyright        | Provide a copyright to save |
-| string  | province/state   | Provide a province/state to save |
+| string  | province_state   | Provide a province/state to save |
 | string  | city             | Provide a city to save |
-| string  | country name     | Provide a country name to save |
+| string  | country_name     | Provide a country name to save |
 
 ### Operations list
 
