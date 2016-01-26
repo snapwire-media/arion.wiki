@@ -103,14 +103,15 @@ The input_url is a required field and there needs to be at least one operation s
 
 ### Write_meta object
 
-| Type    | Name             | Description                |
-| ------- | ---------------- | -------------------------- |
-| string  | caption          | Provide caption information to save |
-| list    | keywords         | Provide a list of keywords to save |
-| string  | copyright        | Provide a copyright to save |
-| string  | province_state   | Provide a province/state to save |
-| string  | city             | Provide a city to save |
-| string  | country_name     | Provide a country name to save |
+| Type    | Name                 | Description                |
+| ------- | -------------------- | -------------------------- |
+| string  | caption              | Store caption information |
+| list    | keywords             | Store list of keywords |
+| string  | copyright            | Store copyright information |
+| string  | province_state       | Store province/state to save |
+| string  | city                 | Store city to save |
+| string  | country_name         | Store country name |
+| string  | special_instructions | Store special instructions about the image (IPTC-specific, more details [here](http://www.photometadata.org/meta-resources-field-guide-to-metadata#Special Instructions)) |
 
 ### Operations list
 
