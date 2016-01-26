@@ -111,7 +111,7 @@ The input_url is a required field and there needs to be at least one operation s
 | string  | province_state       | Store province/state to save |
 | string  | city                 | Store city to save |
 | string  | country_name         | Store country name |
-| string  | special_instructions | Store special instructions about the image (IPTC-specific, more details [here](http://www.photometadata.org/meta-resources-field-guide-to-metadata#Special Instructions)) |
+| string  | instructions         | Store special instructions about the image (IPTC-specific, more details [here](http://www.photometadata.org/meta-resources-field-guide-to-metadata#Special Instructions)) |
 
 ### Operations list
 
