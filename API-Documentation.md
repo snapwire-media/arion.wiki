@@ -41,7 +41,7 @@
 
 ##Example command
 
-This example generates a single thumbnail with a 230px width. Output sharpening is applied with a radius of 0.5 and a strength of 120%. The final image is saved as a jpeg with 85% quality without any original metadata. 
+This example generates a single thumbnail with a 230px width. Output sharpening is applied with a radius of 0.5 and a strength of 80%. The final image is saved as a jpeg with 85% quality without any original metadata. 
 
 NOTE: In this example the height parameter is provided as the absolute maximum height (e.g. if the thumbnail height more than 2000px the thumbnail width is proportionally scaled to a 2000px height).
 
@@ -58,7 +58,7 @@ NOTE: In this example the height parameter is provided as the absolute maximum h
         "width": 230,
         "height": 2000,
         "preserve_meta": false,
-        "sharpen_amount": 120,
+        "sharpen_amount": 80,
         "sharpen_radius": 0.5,
         "quality": 85,
         "watermark":false,
@@ -117,7 +117,7 @@ The input_url is a required field and there needs to be at least one operation s
 
 | Type    | Name             | Description                |
 | ------- | ---------------- | -------------------------- |
-| string  | type             | Operation type. <br> **resize** - create thumbnail(s) <br> **readmeta** - read header metadata |
+| string  | type             | Operation type. <br> **resize** - create thumbnail(s) <br> **read_meta** - read header metadata <br> **copy** - copy image and write metadata provided by _write_meta_ parameter (if any) |
 | object  | params           | Operation parameters |
 
 ### Operation parameters
@@ -142,7 +142,14 @@ The _read_meta_ operation reads EXIF/IPTC/XMP headers and returns key fields
 
 | Type    | Name             | Description                                  |
 | ------- | ---------------- | -------------------------------------------- |
-| boolean | info             | If set to **true** read the following from metadata:<br>- caption<br>- keywords<br>- copyright<br>- city<br>- province/state<br>- country name<br>- country code |
+| boolean | info             | If set to **true** read the following from metadata:<br>- caption<br>- keywords<br>- copyright<br>- city<br>- province/state<br>- country name<br>- country code<br>- instructions |
+
+#### _copy_ operation
+The _copy_ operation simply copies an image byte for byte and then applies any meta data overrides provided in the _write_meta_ parameter.    
+
+| Type    | Name             | Description                                  |
+| ------- | ---------------- | -------------------------------------------- |
+| string | output_url  | The location to write the image copy. Currently only supports local files which must be preceded by **file://** prefix |
 
 ## Output parameters
 
