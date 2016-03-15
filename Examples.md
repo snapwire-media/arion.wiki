@@ -3,7 +3,7 @@
 import json
 from subprocess import Popen, PIPE
 
-operations = {
+resize_operation = {
   'type': 'resize',
   'params':
   {
@@ -14,6 +14,8 @@ operations = {
     'output_url': 'file://output.jpg'
   }
 }
+
+operations = [resize_operation]
 
 input_dict = {'input_url':        'file://input.jpg',
               'correct_rotation': True,
