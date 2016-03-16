@@ -15,11 +15,9 @@ resize_operation = {
   }
 }
 
-operations = [resize_operation]
-
 input_dict = {'input_url':        'file://input.jpg',
               'correct_rotation': True,
-              'operations':       operations}
+              'operations':       [resize_operation]}
 
 input_string = json.dumps(input_dict, separators=(',',':'))
 
@@ -35,7 +33,7 @@ if result['result'] != True:
 ```
 
 
-## Php
+## PHP
 ```php
 $operations = [
   [
