@@ -1,0 +1,95 @@
+# Mac OS X
+Make sure you have Homebrew installed ([brew.sh](http://brew.sh/))
+
+**Install dependencies**
+```bash
+brew install cmake openssl boost
+```
+
+**Build Exiv2**
+```bash
+curl -O http://www.exiv2.org/exiv2-0.25.tar.gz
+tar -xvf ~/exiv2-0.25.tar.gz
+cd exiv2-0.25/build
+cmake ../
+make install
+```
+
+**Build OpenCV 3.0.0**
+```bash
+curl -O https://codeload.github.com/Itseez/opencv/zip/3.0.0
+unzip 3.0.0
+cd opencv-3.0.0
+mkdir build
+cd build
+cmake ..
+make
+make install
+```
+
+**Build Arion**
+
+This will create the final executable. You will need to create a new build directory and run CMake to generate the makefile.  CMake will let you know if any dependencies are missing.  
+
+```bash
+mkdir build
+cd build
+cmake ../src/
+make
+```
+
+# Ubuntu 14.04
+
+**Install EXIV2**
+
+Get version Exiv2 version 0.25 
+
+```bash
+cd ~/
+wget http://www.exiv2.org/exiv2-0.25.tar.gz
+tar -xvf ~/exiv2-0.25.tar.gz
+cd exiv2-0.25/build
+cmake ../
+```
+
+CMake will tell you any dependencies you are missing
+
+Now build EXIV2 and install it into the system
+```bash
+make
+sudo make install
+```
+
+**Install Boost**
+
+Boost version 1.46+ is required to build Arion.  This is not a particularly new version so the package maintainers version will usually work.
+
+```bash
+sudo apt-get install libboost-dev libboost-program-options-dev libboost-timer-dev libboost-filesystem-dev libboost-system-dev
+```
+
+**Install OpenCV**
+
+Arion requires OpenCV 3.0+ which must be compiled from source.  Download the latest archive from http://opencv.org/downloads.html or use wget get version 3.0.0
+
+```bash
+wget https://github.com/Itseez/opencv/archive/3.0.0.zip
+unzip 3.0.0.zip 
+cd opencv-3.0.0
+mkdir build
+cd build
+cmake ..
+make
+sudo make install
+```
+
+**Build Arion**
+
+This will create the final executable. You will need to create a new build directory and run CMake to generate the makefile.  CMake will let you know if any dependencies are missing.  
+
+```bash
+mkdir build
+cd build
+cmake ../src/
+make
+```
