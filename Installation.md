@@ -38,7 +38,7 @@ cmake ../src/
 make
 ```
 
-# Ubuntu 14.04
+# Ubuntu 12.04/14.04
 
 **Install EXIV2**
 
