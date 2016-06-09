@@ -145,24 +145,36 @@ The input_url is a required field and there needs to be at least one operation s
 | float   | sharpen_radius | The radius of the gaussian filter used to unsharpen the image. If excluded or set to 0.0 no sharpening is applied (must also include the amount parameter) |
 | boolean | pre_filter | When set to **true** gaussian blurring is applied on the input image to help reduce aliasing during the resize operation. This is slow, but produces good results on images with high-frequency data. Disabled by default.  |
 
+See [example](../blob/master/examples/example-1.json) usage.
+
 ***
 
 #### _read_meta_ operation
-The _read_meta_ operation reads EXIF/IPTC/XMP headers and returns key fields  
+The _read_meta_ operation reads EXIF/IPTC/XMP headers and returns key fields. 
 
 | Type    | Name             | Description                                  |
 | ------- | ---------------- | -------------------------------------------- |
 | boolean | info             | <p>If set to **true** read the following from metadata</p><table><tr><td>caption</td><td>keywords</td></tr><tr><td>copyright</td><td>city</td></tr><tr><td>province/state</td><td>country name</td></tr><tr><td>country code</td><td>instructions</td></tr></table> |
-
+See [example](../blob/master/examples/example-3.json) usage.
 ***
 
 #### _copy_ operation
-The _copy_ operation simply copies an image byte for byte and then applies any meta data overrides provided in the _write_meta_ parameter.    
+The _copy_ operation simply copies an image byte for byte and then applies any meta data overrides provided in the _write_meta_ parameter. 
 
 | Type    | Name             | Description                                  |
 | ------- | ---------------- | -------------------------------------------- |
 | string | output_url  | The location to write the image copy (currently only supports local files). As of v0.2.0 the **file://** prefix is entirely optional (when no prefix is provided the file is assumed to be local) |
+See [example](../blob/master/examples/example-2.json) usage.
+***
 
+#### _fingerprint_ operation
+The _fingerprint_ returns a unique image identifier based on the source image pixel data. This is useful for image duplicate detection or identification. 
+
+
+| Type    | Name             | Description                                  |
+| ------- | ---------------- | -------------------------------------------- |
+| string | type  | <p>**Fingerprint type**</p><table><tr><td>md5</td><td>Computes an md5 hash of the image pixel data</td></tr></table>|
+See [example](../blob/master/examples/example-3.json) usage.
 ***
 
 ## Output parameters
