@@ -117,7 +117,7 @@ The input_url is a required field and there needs to be at least one operation s
 
 | Type    | Name             | Description                |
 | ------- | ---------------- | -------------------------- |
-| string  | type             | Operation type. <br> **resize** - create thumbnail(s) <br> **read_meta** - read header metadata <br> **copy** - copy image and write metadata provided by _write_meta_ parameter (if any) |
+| string  | type             | **Operation type** <br><table><tr><td>[**resize**](#resize-operation)</td><td>create one or more resized images from the source (i.e. thumbnails)</td></tr><tr><td>**read_meta**</td><td>read header metadata</td></tr><tr><td>**copy**</td><td>efficiently copy the image without any pixel manipulation<br> and write metadata provided by _write_meta_ parameter (if any) </td></tr><tr><td>**fingerprint**</td><td>get a unique identifier of pixel data (fingerprint)</td></tr></table> |
 | object  | params           | Operation parameters |
 
 ### Operation parameters
