@@ -91,15 +91,19 @@ NOTE: In this example the height parameter is provided as the absolute maximum h
 }
 ```
 
+***
+
 ## Input parameters
 The input_url is a required field and there needs to be at least one operation specified. All other fields are optional.  
 
 | Type    | Name             | Description                |
 | ------- | ---------------- | -------------------------- |
-| string  | input_url        | The location of the input file. Currently only supports local files which must be preceded by **file://** prefix (REQUIRED field) |
+| string  | input_url        | The location of the input file (currently only supports local files). As of v0.2.0 the **file://** prefix is entirely optional (when no prefix is provided the file is assumed to be local)  |
 | boolean | correct_rotation | Reads jpeg EXIF meta data to determine the proper orientation for the image. If **true** image rotation is corrected before producing thumbnail(s). Otherwise no rotation is performed. It is recommended to set this to **true**  |
 | object  | write_meta       | An object of fields to write into image metadata |
 | list    | operations       | A list of operations to be performed on the image |
+
+***
 
 ### Write_meta object
 
@@ -113,12 +117,16 @@ The input_url is a required field and there needs to be at least one operation s
 | string  | country_name         | Store country name |
 | string  | instructions         | Store special instructions about the image (IPTC-specific, more details [here](http://www.photometadata.org/meta-resources-field-guide-to-metadata#Special Instructions)) |
 
+***
+
 ### Operations list
 
 | Type    | Name             | Description                |
 | ------- | ---------------- | -------------------------- |
-| string  | type             | **Operation type** <br><table><tr><td>[**resize**](#resize-operation)</td><td>create one or more resized images from the source (i.e. thumbnails)</td></tr><tr><td>**read_meta**</td><td>read header metadata</td></tr><tr><td>**copy**</td><td>efficiently copy the image without any pixel manipulation<br> and write metadata provided by _write_meta_ parameter (if any) </td></tr><tr><td>**fingerprint**</td><td>get a unique identifier of pixel data (fingerprint)</td></tr></table> |
+| string  | type             | **Operation type** <br><table><tr><td>[**resize**](#resize-operation)</td><td>create one or more resized images from the source (i.e. thumbnails)</td></tr><tr><td>[**read_meta**](#read_meta-operation)</td><td>read header metadata</td></tr><tr><td>[**copy**](#copy-operation)</td><td>efficiently copy the image without any pixel manipulation<br> and write metadata provided by _write_meta_ parameter (if any) </td></tr><tr><td>[**fingerprint**](#fingerprint-operation)</td><td>get a unique identifier of pixel data (fingerprint)</td></tr></table> |
 | object  | params           | Operation parameters |
+
+***
 
 ### Operation parameters
 #### _resize_ operation
@@ -129,27 +137,33 @@ The input_url is a required field and there needs to be at least one operation s
 | integer | width            | When type is **width** or **square** this will be the target width.  When type is **height** this will determine the maximum width of the image |
 | integer | height           | When type is **height** this will be the target height.  When type is **width** this will determine the maximum height of the image. When type is **square** this parameter is ignored |
 | integer | quality    | The output JPEG quality of the image |
-| string | output_url  | The location to write the resize image. Currently only supports local files which must be preceded by **file://** prefix |
+| string | output_url  | The location to write the resize image (currently only supports local files). As of v0.2.0 the **file://** prefix is entirely optional (when no prefix is provided the file is assumed to be local) |
 | boolean | preserve_meta | When set to **true** all metadata (EXIF/IPTC/XMP) of the original image is saved and when **false** no EXIF data is saved |
-| string | watermark_url | The location of the watermark file. The file must be a png with an alpha layer. Currently only supports local files which must be preceded by **file://** prefix |
+| string | watermark_url | The location of the watermark file (currently only supports local files). The file must be a png with an alpha layer. As of v0.2.0 the **file://** prefix is entirely optional (when no prefix is provided the file is assumed to be local) |
 | float | watermark_amount | The amount to blend the watermark (0.0 - 1.0) |
 | integer | sharpen_amount | The amount of sharpening to apply to the thumbnail (must also include radius parameter) |
 | float   | sharpen_radius | The radius of the gaussian filter used to unsharpen the image. If excluded or set to 0.0 no sharpening is applied (must also include the amount parameter) |
 | boolean | pre_filter | When set to **true** gaussian blurring is applied on the input image to help reduce aliasing during the resize operation. This is slow, but produces good results on images with high-frequency data. Disabled by default.  |
+
+***
 
 #### _read_meta_ operation
 The _read_meta_ operation reads EXIF/IPTC/XMP headers and returns key fields  
 
 | Type    | Name             | Description                                  |
 | ------- | ---------------- | -------------------------------------------- |
-| boolean | info             | If set to **true** read the following from metadata:<br>- caption<br>- keywords<br>- copyright<br>- city<br>- province/state<br>- country name<br>- country code<br>- instructions |
+| boolean | info             | <p>If set to **true** read the following from metadata</p><table><tr><td>caption</td><td>keywords</td></tr><tr><td>copyright</td><td>city</td></tr><tr><td>province/state</td><td>country name</td></tr><tr><td>country code</td><td>instructions</td></tr></table> |
+
+***
 
 #### _copy_ operation
 The _copy_ operation simply copies an image byte for byte and then applies any meta data overrides provided in the _write_meta_ parameter.    
 
 | Type    | Name             | Description                                  |
 | ------- | ---------------- | -------------------------------------------- |
-| string | output_url  | The location to write the image copy. Currently only supports local files which must be preceded by **file://** prefix |
+| string | output_url  | The location to write the image copy (currently only supports local files). As of v0.2.0 the **file://** prefix is entirely optional (when no prefix is provided the file is assumed to be local) |
+
+***
 
 ## Output parameters
 
