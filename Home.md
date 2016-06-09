@@ -3,6 +3,6 @@
 
 * See [installation instructions](../installation) to get started
 * See [examples](../example) for available operations
-* See [API documentation](../API-documentation) for command details
+* See [API documentation](./API-documentation) for command details
 
 Also see the [Arion Go interface](https://github.com/filitchp/goarion).  
