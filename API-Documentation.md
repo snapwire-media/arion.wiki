@@ -140,7 +140,10 @@ The input_url is a required field and there needs to be at least one operation s
 | string | output_url  | The location to write the resize image (currently only supports local files). As of v0.2.0 the **file://** prefix is entirely optional (when no prefix is provided the file is assumed to be local) |
 | boolean | preserve_meta | When set to **true** all metadata (EXIF/IPTC/XMP) of the original image is saved and when **false** no EXIF data is saved |
 | string | watermark_url | The location of the watermark file (currently only supports local files). The file must be a png with an alpha layer. As of v0.2.0 the **file://** prefix is entirely optional (when no prefix is provided the file is assumed to be local) |
-| float | watermark_amount | The amount to blend the watermark (0.0 - 1.0) |
+| string | watermark_type | <p>Watermark type (**standard** when not specified)</p> <table><tr><td>**standard**</td><td>Apply an opacity based watermark</td></tr><tr><td>**adaptive**</td><td>Apply an adaptive watermark that compensates for source image pixel brightness</td></tr></table>|
+| float | watermark_amount | The amount to blend the watermark (0.0 - 1.0) <p>Only used when watermark_type is **standard**</p> |
+| float | watermark_min | The minimum amount to blend the watermark (0.0 - 1.0) <p>Only used when watermark_type is **adaptive**</p> |
+| float | watermark_max | The maximum amount to blend the watermark (0.0 - 1.0). <p>Only used when watermark_type is **adaptive**</p> |
 | integer | sharpen_amount | The amount of sharpening to apply to the thumbnail (must also include radius parameter) |
 | float   | sharpen_radius | The radius of the gaussian filter used to unsharpen the image. If excluded or set to 0.0 no sharpening is applied (must also include the amount parameter) |
 | boolean | pre_filter | When set to **true** gaussian blurring is applied on the input image to help reduce aliasing during the resize operation. This is slow, but produces good results on images with high-frequency data. Disabled by default.  |
