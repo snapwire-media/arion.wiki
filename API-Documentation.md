@@ -123,7 +123,7 @@ The input_url is a required field and there needs to be at least one operation s
 
 | Type    | Name             | Description                |
 | ------- | ---------------- | -------------------------- |
-| string  | type             | **Operation type** <br><table><tr><td>[**resize**](#resize-operation)</td><td>create one or more resized images from the source (i.e. thumbnails)</td></tr><tr><td>[**read_meta**](#read_meta-operation)</td><td>read header metadata</td></tr><tr><td>[**copy**](#copy-operation)</td><td>efficiently copy the image without any pixel manipulation<br> and write metadata provided by _write_meta_ parameter (if any) </td></tr><tr><td>[**fingerprint**](#fingerprint-operation)</td><td>get a unique identifier of pixel data (fingerprint)</td></tr></table> |
+| string  | type             | <p>The operation to perform</p><table><tr><td>[**resize**](#resize-operation)</td><td>create one or more resized images from the source (i.e. thumbnails)</td></tr><tr><td>[**read_meta**](#read_meta-operation)</td><td>read header metadata</td></tr><tr><td>[**copy**](#copy-operation)</td><td>efficiently copy the image without any pixel manipulation<br> and write metadata provided by _write_meta_ parameter (if any) </td></tr><tr><td>[**fingerprint**](#fingerprint-operation)</td><td>get a unique identifier of pixel data (fingerprint)</td></tr></table> |
 | object  | params           | Operation parameters |
 
 ***
@@ -133,11 +133,11 @@ The input_url is a required field and there needs to be at least one operation s
 
 | Type    | Name             | Description                |
 | ------- | ---------------- | -------------------------- |
-| string  | type             | The type of resize <br>**width** - the thumbnail will be constrained by the width parameter<br>**height** - the thumbnail will be constrained by the height parameter<br>**square** - the thumbnail will be a square crop from the center of the image<br>   |
+| string  | type             | <p>The type of resize to perform</p><table><tr><td>**width**</td><td>the thumbnail will be constrained by the width parameter</td></tr><tr><td>**height**</td><td>the thumbnail will be constrained by the height parameter</td></tr><tr><td>**square**</td><td>the thumbnail will be a square crop from the center of the image</td></tr><tr><td>**fill**</td><td>the thumbnail will fill into the specified dimensions</td></tr></table>   |
 | integer | width            | When type is **width** or **square** this will be the target width.  When type is **height** this will determine the maximum width of the image |
 | integer | height           | When type is **height** this will be the target height.  When type is **width** this will determine the maximum height of the image. When type is **square** this parameter is ignored |
-| integer | quality    | The output JPEG quality of the image |
-| string | output_url  | The location to write the resize image (currently only supports local files). As of v0.2.0 the **file://** prefix is entirely optional (when no prefix is provided the file is assumed to be local) |
+| integer | quality          | The output JPEG quality of the image |
+| string  | output_url       | The location to write the resize image (currently only supports local files). As of v0.2.0 the **file://** prefix is entirely optional (when no prefix is provided the file is assumed to be local) |
 | boolean | preserve_meta | When set to **true** all metadata (EXIF/IPTC/XMP) of the original image is saved and when **false** no EXIF data is saved |
 | string | watermark_url | The location of the watermark file (currently only supports local files). The file must be a png with an alpha layer. As of v0.2.0 the **file://** prefix is entirely optional (when no prefix is provided the file is assumed to be local) |
 | string | watermark_type | <p>Watermark type (**standard** when not specified)</p> <table><tr><td>**standard**</td><td>Apply an opacity based watermark</td></tr><tr><td>**adaptive**</td><td>Apply an adaptive watermark that compensates for source image pixel brightness</td></tr></table>|
