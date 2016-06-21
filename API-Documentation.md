@@ -133,14 +133,15 @@ The input_url is a required field and there needs to be at least one operation s
 
 | Type    | Name             | Description                |
 | ------- | ---------------- | -------------------------- |
-| string  | type             | <p>The type of resize to perform</p><table><tr><td>**width**</td><td>the thumbnail will be constrained by the width parameter</td></tr><tr><td>**height**</td><td>the thumbnail will be constrained by the height parameter</td></tr><tr><td>**square**</td><td>the thumbnail will be a square crop from the center of the image</td></tr><tr><td>**fill**</td><td>the thumbnail will fill into the specified dimensions</td></tr></table>   |
+| string  | type             | <p>The type of resize to perform</p><table><tr><td>**width**</td><td>Thumbnail will be constrained by the width parameter</td></tr><tr><td>**height**</td><td>Thumbnail will be constrained by the height parameter</td></tr><tr><td>**square**</td><td>Thumbnail will be a square crop from the center of the image</td></tr><tr><td>**fill**</td><td>Thumbnail will fill into the specified dimensions</td></tr></table>   |
 | integer | width            | When type is **width** or **square** this will be the target width.  When type is **height** this will determine the maximum width of the image |
-| integer | height           | When type is **height** this will be the target height.  When type is **width** this will determine the maximum height of the image. When type is **square** this parameter is ignored |
+| integer | height           | When type is **height** this will be the target height. When type is **width** this will determine the maximum height of the image. When type is **square** this parameter is ignored |
+| string  | gravity          | When the type is **fill** this will determine what region of the image will be cropped (see possible values below) |
 | integer | quality          | The output JPEG quality of the image |
 | string  | output_url       | The location to write the resize image (currently only supports local files). As of v0.2.0 the **file://** prefix is entirely optional (when no prefix is provided the file is assumed to be local) |
 | boolean | preserve_meta | When set to **true** all metadata (EXIF/IPTC/XMP) of the original image is saved and when **false** no EXIF data is saved |
 | string | watermark_url | The location of the watermark file (currently only supports local files). The file must be a png with an alpha layer. As of v0.2.0 the **file://** prefix is entirely optional (when no prefix is provided the file is assumed to be local) |
-| string | watermark_type | <p>Watermark type (**standard** when not specified)</p> <table><tr><td>**standard**</td><td>Apply an opacity based watermark</td></tr><tr><td>**adaptive**</td><td>Apply an adaptive watermark that compensates for source image pixel brightness</td></tr></table>|
+| string | watermark_type | <p>Watermark type (**standard** by default)</p> <table><tr><td>**standard**</td><td>Apply an opacity based watermark</td></tr><tr><td>**adaptive**</td><td>Apply an adaptive watermark that compensates for source image pixel brightness</td></tr></table>|
 | float | watermark_amount | The amount to blend the watermark (0.0 - 1.0) <p>Only used when watermark_type is **standard**</p> |
 | float | watermark_min | The minimum amount to blend the watermark (0.0 - 1.0) <p>Only used when watermark_type is **adaptive**</p> |
 | float | watermark_max | The maximum amount to blend the watermark (0.0 - 1.0). <p>Only used when watermark_type is **adaptive**</p> |
@@ -148,7 +149,21 @@ The input_url is a required field and there needs to be at least one operation s
 | float   | sharpen_radius | The radius of the gaussian filter used to unsharpen the image. If excluded or set to 0.0 no sharpening is applied (must also include the amount parameter) |
 | boolean | pre_filter | When set to **true** gaussian blurring is applied on the input image to help reduce aliasing during the resize operation. This is slow, but produces good results on images with high-frequency data. Disabled by default.  |
 
-See [example](../blob/master/examples/example-1.json) usage.
+**Gravity Parameter**
+
+| Value     | Alt. | Description |
+| --------- | ---- | ----------- |
+| center    | c    | Focus on the center of the image |
+| north     | n    | Focus on the top most region, horizontally centered |
+| south     | s    | Focus on the bottom most region, horizontally centered |
+| west      | w    | Focus on the left most region, vertically centered |
+| east      | e    | Focus on the right most region, vertically centered |
+| northwest | nw   | Focus on the top left region |
+| northeast | ne   | Focus on the top right region |
+| southwest | sw   | Focus on the bottom left region |
+| southeast | se   | Focus on the bottom right region |
+
+See **[example](../blob/master/examples/example-1.json)** usage.
 
 ***
 
