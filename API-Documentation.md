@@ -77,7 +77,6 @@ NOTE: In this example the height parameter is provided as the absolute maximum h
   "time" : 0.18,
   "height" : 864,
   "width" : 1296,
-  "md5" : "636ee0572d42df5e3764372cb08d6ade",
   "info" : [
     {
       "type" : "resize",
@@ -203,5 +202,4 @@ See [example](../blob/master/examples/example-3.json#L11) usage.
 | float   | time             | Total execution time in seconds |
 | integer | height           | The height of the input image |
 | integer | width            | The width of the input image |
-| string  | md5              | The md5 hash of the pixel data (not to be confused with the md5 of the actual file) |
 | list    | info             | The return information for each operation. The order corresponds to the order each input operation was provided.  |
