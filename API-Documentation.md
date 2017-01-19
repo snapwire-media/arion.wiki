@@ -114,6 +114,8 @@ The input_url is a required field and there needs to be at least one operation s
 | string  | province_state       | Store province/state to save |
 | string  | city                 | Store city to save |
 | string  | country_name         | Store country name |
+| string  | country_code         | Indicates the code of the country/primary location where the intellectual property of the object data was created |
+| string  | subject              | This field can specify and categorize the content of a photograph by one or more subjects listed in the IPTC “Subject NewsCode” taxonomy available from http://www.newscodes.org/. Each subject term is represented as an eight-digit numerical string in an unordered list. Only subjects from a controlled vocabulary should populate this field; enter free-choice text in the Keyword field.|
 | string  | instructions         | Store special instructions about the image (IPTC-specific, more details [here](http://www.photometadata.org/meta-resources-field-guide-to-metadata#Special Instructions)) |
 
 ***
