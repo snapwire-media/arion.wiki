@@ -106,17 +106,35 @@ The input_url is a required field and there needs to be at least one operation s
 
 ### Write_meta object
 
-| Type    | Name                 | Description                |
-| ------- | -------------------- | -------------------------- |
-| string  | caption              | Store caption information |
-| list    | keywords             | Store list of keywords |
-| string  | copyright            | Store copyright information |
-| string  | province_state       | Store province/state to save |
-| string  | city                 | Store city to save |
-| string  | country_name         | Store country name |
-| string  | country_code         | Indicates the code of the country/primary location where the intellectual property of the object data was created |
-| string  | subject              | This field can specify and categorize the content of a photograph by one or more subjects listed in the IPTC “Subject NewsCode” taxonomy available from http://www.newscodes.org/. Each subject term is represented as an eight-digit numerical string in an unordered list. Only subjects from a controlled vocabulary should populate this field; enter free-choice text in the Keyword field.|
-| string  | instructions         | Store special instructions about the image (IPTC-specific, more details [here](http://www.photometadata.org/meta-resources-field-guide-to-metadata#Special Instructions)) |
+| Type    | Name                  | Description                |
+| ------- | --------------------- | -------------------------- |
+| string  | object_name           | Document Title             |
+| string  | urgency               | Specifies the editorial urgency of content and not necessarily the envelope handling priority. The "1" is most urgent |
+| string  | subject               | This field can specify and categorize the content of a photograph by one or more subjects listed in the IPTC “Subject NewsCode” taxonomy available from http://www.newscodes.org/. Each subject term is represented as an eight-digit numerical string in an unordered list. Only subjects from a controlled vocabulary should populate this field; enter free-choice text in the Keyword field.|
+| string  | category              | Identifies the subject of the object data in the opinion of the provider. A list of categories will be maintained by a regional registry |
+| string  | supplemental_category             | Supplemental categories further refine the subject of an object data. A supplemental category may include any of the recognised categories as used in tag <Category>. Otherwise |
+| string  | caption               | Store caption information |
+| list    | keywords              | Store list of keywords |
+| string  | location_name         | Provides a full, publishable name of a country/geographical location referenced by the content of the object, according to guidelines of the provider |
+| string  | instructions          | Store special instructions about the image (IPTC-specific, more details [here](http://www.photometadata.org/meta-resources-field-guide-to-metadata#Special Instructions)) |
+| date    | date_created          | Represented in the form CCYYMMDD to designate the date the intellectual content of the object data was created rather than the date of the creation of the physical representation. Follows ISO 8601 standard. |
+| string  | program               | Identifies the type of program used to originate the object data. |
+| string  | program_version       | Used to identify the version of the program mentioned in tag <Program>.|
+| string  | byline                | Contains name of the creator of the object data|
+| string  | byline_title          | A by-line title is the title of the creator or creators of an object data. Where used|
+| string  | city                  | Store city to save |
+| string  | province_state        | Store province/state to save |
+| string  | country_code          | Indicates the code of the country/primary location where the intellectual property of the object data was created |
+| string  | country_name          | Store country name |
+| string  | transmission_reference| A code representing the location of original transmission according to practices of the provider. |
+| string  | headline              | A publishable entry providing a synopsis of the contents of the object data. |
+| string  | credit                | Identifies the provider of the object data |
+| string  | source                | Identifies the original owner of the intellectual content of the object data. This could be an agency |
+| string  | copyright             | Store copyright information |
+| string  | contact               | Identifies the person or organisation which can provide further background information on the object data. |
+| string  | caption               | A textual description of the object data |
+| string  | writer                | Identification of the name of the person involved in the writing |
+
 
 ***
 
