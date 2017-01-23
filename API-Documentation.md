@@ -132,7 +132,6 @@ The input_url is a required field and there needs to be at least one operation s
 | string  | source                | Identifies the original owner of the intellectual content of the object data. This could be an agency |
 | string  | copyright             | Store copyright information |
 | list  | contact               | Identifies the person or organisation which can provide further background information on the object data. |
-| string  | caption               | A textual description of the object data |
 | list  | writer                | Identification of the name of the person involved in the writing |
 
 
