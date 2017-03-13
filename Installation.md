@@ -12,6 +12,7 @@ curl -O http://www.exiv2.org/exiv2-0.25.tar.gz
 tar -xvf ~/exiv2-0.25.tar.gz
 cd exiv2-0.25/build
 cmake ../
+make
 make install
 ```
 
