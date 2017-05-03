@@ -8,9 +8,11 @@ brew install cmake openssl boost
 
 **Build Exiv2**
 ```bash
-curl -O http://www.exiv2.org/exiv2-0.25.tar.gz
-tar -xvf ~/exiv2-0.25.tar.gz
-cd exiv2-0.25/build
+curl -O https://github.com/Exiv2/exiv2/archive/fa449a4d2c58d63f0d75ff259f25683a98a44630.zip -O exiv2-0.26-fa449a4d2c58d63f0d75ff259f25683a98a44630.zip
+unzip exiv2-0.26-fa449a4d2c58d63f0d75ff259f25683a98a44630.zip
+cd exiv2-fa449a4d2c58d63f0d75ff259f25683a98a44630
+mkdir build
+cd build
 cmake ../
 make
 make install
@@ -43,13 +45,15 @@ make
 
 **Install EXIV2**
 
-Get version Exiv2 version 0.25 
+Get version Exiv2 version 0.26+ 
 
 ```bash
 cd ~/
-wget http://www.exiv2.org/exiv2-0.25.tar.gz
-tar -xvf ~/exiv2-0.25.tar.gz
-cd exiv2-0.25/build
+wget https://github.com/Exiv2/exiv2/archive/fa449a4d2c58d63f0d75ff259f25683a98a44630.zip -O exiv2-0.26-fa449a4d2c58d63f0d75ff259f25683a98a44630.zip
+unzip exiv2-0.26-fa449a4d2c58d63f0d75ff259f25683a98a44630.zip
+cd exiv2-fa449a4d2c58d63f0d75ff259f25683a98a44630
+mkdir build
+cd build
 cmake ../
 ```
 
