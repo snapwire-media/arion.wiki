@@ -1,4 +1,4 @@
-##General operation
+## General operation
 <img align="center" src="https://github.com/snapwire-media/arion/wiki/images/arion-diagram.png">
 
 **Input**
@@ -39,7 +39,7 @@
 }
 ```
 
-##Example command
+## Example command
 
 This example generates a single thumbnail with a 230px width. Output sharpening is applied with a radius of 0.5 and a strength of 80%. The final image is saved as a jpeg with 85% quality without any original metadata. 
 
@@ -116,7 +116,7 @@ The input_url is a required field and there needs to be at least one operation s
 | string  | caption               | Store caption information |
 | list    | keywords              | Store list of keywords |
 | list  | location_name         | Provides a full, publishable name of a country/geographical location referenced by the content of the object, according to guidelines of the provider |
-| string  | instructions          | Store special instructions about the image (IPTC-specific, more details [here](http://www.photometadata.org/meta-resources-field-guide-to-metadata#Special Instructions)) |
+| string  | special_instructions          | Store special instructions about the image (IPTC-specific, more details [here](http://www.photometadata.org/meta-resources-field-guide-to-metadata#Special Instructions)) |
 | date    | date_created          | Represented in the form CCYYMMDD to designate the date the intellectual content of the object data was created rather than the date of the creation of the physical representation. Follows ISO 8601 standard. |
 | string  | program               | Identifies the type of program used to originate the object data. |
 | string  | program_version       | Used to identify the version of the program mentioned in tag <Program>.|
