@@ -99,7 +99,7 @@ The input_url is a required field and there needs to be at least one operation s
 | ------- | ---------------- | -------------------------- |
 | string  | input_url        | The location of the input file (currently only supports local files). As of v0.2.0 the **file://** prefix is entirely optional (when no prefix is provided the file is assumed to be local)  |
 | boolean | correct_rotation | Reads jpeg EXIF meta data to determine the proper orientation for the image. If **true** image rotation is corrected before producing thumbnail(s). Otherwise no rotation is performed. It is recommended to set this to **true**  |
-| boolean | allow_skip_decode_image | If **true** then arion will try to avoid decode image (same execution time). This useful when writing/reading IPTC info without resizing image. Please note if operation is required to have image (like resize) then this param will be ignored. Limitations - if this param activated then arion not able to produce image width and height. Default value is **false**. From v0.5.2 |
+| boolean | allow_skip_decode_image | If **true** then arion will try to avoid decode image (less execution time). This useful when writing/reading IPTC info without resizing image. Please note that if operation is required to have image (like resize) then this param will be ignored. Limitations - if this param activated then arion not able to produce image width and height. Default value is **false**. From v0.5.2 |
 | object  | write_meta       | An object of fields to write into image metadata |
 | list    | operations       | A list of operations to be performed on the image |
 
